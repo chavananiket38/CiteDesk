@@ -1,0 +1,36 @@
+{
+  "name": "CiteDesk",
+  "short_name": "CiteDesk",
+  "description": "AI-powered conversations with document analysis",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfaf6",
+  "theme_color": "#c45d2e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New Chat",
+      "short_name": "Chat",
+      "description": "Start a new conversation",
+      "url": "/?tab=chat",
+      "icons": [{ "src": "/favicon.svg", "sizes": "48x48" }]
+    },
+    {
+      "name": "Documents",
+      "short_name": "Docs",
+      "description": "Chat with your documents",
+      "url": "/?tab=docs",
+      "icons": [{ "src": "/favicon.svg", "sizes": "48x48" }]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Agent page  (.agent)
+   ========================================================================== */
+
+.agent {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+  text-align: left;
+}
+
+.agent-msgs {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s-3) var(--gutter);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ---------- Empty state ---------- */
+
+.agent-empty {
+  max-width: 560px;
+  margin: var(--s-5) auto 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+.agent-empty h2 {
+  margin-bottom: var(--s-1);
+  font-size: 24px;
+}
+.agent-empty p {
+  font-size: 15px;
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
+}
+.chips button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 10px var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--ease),
+    background-color var(--ease),
+    box-shadow var(--ease),
+    color var(--ease);
+}
+.chips button::after {
+  content: "\2192";
+  flex: none;
+  color: var(--placeholder);
+  transition:
+    transform var(--ease),
+    color var(--ease);
+}
+.chips button:hover {
+  border-color: var(--accent-tint-border);
+  background: var(--accent-tint);
+  color: var(--accent-active);
+  box-shadow: var(--shadow-md);
+}
+.chips button:hover::after {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+.chips button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* ---------- Messages ---------- */
+
+.agent .bubble {
+  margin-bottom: var(--s-2);
+  padding: 12px var(--s-2);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-sm);
+}
+.agent .bubble.user {
+  width: fit-content;
+  max-width: 80%;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+.agent .bubble.assistant {
+  max-width: 92%;
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ---------- Tool-call trace ---------- */
+
+.agent .step {
+  margin-bottom: var(--s-1);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.agent .step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-1);
+  color: var(--text-h);
+}
+.agent .step-head b {
+  font-weight: 600;
+}
+.agent .step .args {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.agent .step-result {
+  margin-top: var(--s-1);
+  padding-top: var(--s-1);
+  border-top: 1px dashed var(--border-strong);
+  color: var(--accent-active);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.agent .step .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+.agent .step.running .dot {
+  background: var(--warning);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+  animation: pulse 0.9s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- Composer ---------- */
+
+.agent-input {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--gutter) var(--s-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .agent-msgs {
+    padding-block: var(--s-2);
+  }
+  .agent-empty {
+    margin-top: var(--s-3);
+  }
+  .agent .bubble.user {
+    max-width: 90%;
+  }
+  .agent .bubble.assistant {
+    max-width: 100%;
+  }
+  .agent-input {
+    padding-block: 12px var(--s-2);
+  }
+}

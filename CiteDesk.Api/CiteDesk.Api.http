@@ -1,0 +1,4 @@
+@CiteDesk_Api_HostAddress = http://localhost:5080
+
+GET {{CiteDesk_Api_HostAddress}}/health
+Accept: application/json

@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Chat page  (.app)
+   Every rule is scoped to .app so nothing leaks into the other pages.
+   ========================================================================== */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+}
+
+/* ---------- Header ---------- */
+
+.app header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 72px;
+  padding: var(--s-2) var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.app header > div {
+  min-width: 0;
+}
+.app header h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.app header small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Message list ---------- */
+
+.app .messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--gutter);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app .msg {
+  max-width: 80%;
+  padding: 12px var(--s-2);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-sm);
+}
+.app .msg.user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+.app .msg.assistant {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Streaming caret */
+.app .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.app .empty {
+  margin: auto;
+  max-width: 360px;
+  color: var(--text-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- Error + composer ---------- */
+
+.app .error {
+  flex: none;
+  margin: 0 var(--gutter) var(--s-1);
+}
+
+.app form {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--gutter) var(--s-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .app header {
+    min-height: 64px;
+  }
+  .app .messages {
+    padding-block: var(--s-2);
+  }
+  .app .msg {
+    max-width: 92%;
+  }
+  .app form {
+    padding-block: 12px var(--s-2);
+  }
+}

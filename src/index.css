@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Design tokens + base layer
+   Light, SaaS-style theme. 8px spacing grid. Single indigo accent.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Text */
+  --text-h: #0f172a; /* headings */
+  --text: #475569; /* body */
+  --text-muted: #64748b; /* captions, meta (passes AA on white) */
+  --placeholder: #94a3b8; /* placeholders, disabled text, decorative icons */
+
+  /* Accent (indigo) */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-active: #3730a3;
+  --accent-tint: #eef2ff;
+  --accent-tint-border: #c7d2fe;
+  --accent-ring: rgba(79, 70, 229, 0.18);
+
+  /* Status */
+  --danger: #dc2626;
+  --danger-strong: #b91c1c;
+  --danger-tint: #fef2f2;
+  --danger-border: #fecaca;
+  --success: #16a34a;
+  --warning: #d97706;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 10px;
+
+  /* 8px spacing grid */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+
+  /* Layout */
+  --nav-h: 56px;
+  --content-w: 820px;
+  /* Horizontal page gutter: keeps content in a centered column while
+     letting bars/borders/scrollbars span the full width. */
+  --gutter: max(var(--s-3), calc((100% - var(--content-w)) / 2));
+
+  /* Motion */
+  --ease: 150ms ease;
+
+  /* Type */
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: light;
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: max(var(--s-2), calc((100% - var(--content-w)) / 2));
+  }
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* App shell: fills the viewport, each page scrolls internally. */
+#root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh; /* fallback */
+  height: 100dvh; /* accounts for mobile browser chrome */
+  overflow: hidden;
+  text-align: left;
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text-h);
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 16px;
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-hover);
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+/* ---------- Form controls (shared by all three pages) ---------- */
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text inputs: chat composer, document question box, agent prompt */
+:is(.app form input, .ask input, .agent-input input) {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text-h);
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease),
+    background-color var(--ease);
+}
+
+:is(.app form input, .ask input, .agent-input input)::placeholder {
+  color: var(--placeholder);
+}
+
+:is(.app form input, .ask input, .agent-input input):hover:not(:disabled) {
+  border-color: var(--placeholder);
+}
+
+:is(.app form input, .ask input, .agent-input input):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+:is(.app form input, .ask input, .agent-input input):disabled {
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Buttons: one system, variants only swap the --btn-* variables. */
+:is(
+    .app form button,
+    .app header button,
+    .upload,
+    .ask button,
+    .agent-input button
+  ) {
+  --btn-bg: var(--accent);
+  --btn-bg-hover: var(--accent-hover);
+  --btn-bg-active: var(--accent-active);
+  --btn-fg: #fff;
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 40px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--ease),
+    border-color var(--ease),
+    box-shadow var(--ease),
+    color var(--ease);
+}
+
+:is(
+    .app form button,
+    .app header button,
+    .upload,
+    .ask button,
+    .agent-input button
+  ):hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+}
+
+:is(
+    .app form button,
+    .app header button,
+    .upload,
+    .ask button,
+    .agent-input button
+  ):active:not(:disabled) {
+  background: var(--btn-bg-active);
+}
+
+:is(
+    .app form button,
+    .app header button,
+    .upload,
+    .ask button,
+    .agent-input button
+  ):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+:is(
+    .app form button,
+    .app header button,
+    .upload,
+    .ask button,
+    .agent-input button
+  ):disabled {
+  background: var(--border);
+  color: var(--placeholder);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Secondary (outlined) button */
+.app header button.secondary {
+  --btn-bg: var(--surface);
+  --btn-bg-hover: var(--surface-hover);
+  --btn-bg-active: var(--border);
+  --btn-fg: var(--text-h);
+  --btn-border: var(--border-strong);
+}
+
+/* "Stop" buttons: soft destructive. Each page's stop button is marked
+   differently in the markup, so each gets its own hook:
+   - chat:      the type="button" in the composer form
+   - documents: the button that follows the (disabled-while-streaming) input
+   - agent:     .stop */
+.app form button[type="button"],
+.ask input:disabled + button,
+.agent-input button.stop {
+  --btn-bg: var(--surface);
+  --btn-bg-hover: var(--danger-tint);
+  --btn-bg-active: var(--danger-border);
+  --btn-fg: var(--danger-strong);
+  --btn-border: var(--danger-border);
+}
+
+/* Inline error message */
+:is(.app, .docs-side) .error {
+  padding: 10px 14px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
+  background: var(--danger-tint);
+  color: var(--danger-strong);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Scrollbars & motion ---------- */
+
+:is(.messages, .msgs, .agent-msgs, .docs-side, .docs-side ul) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@media (pointer: coarse) {
+  :is(
+      .app form button,
+      .app header button,
+      .upload,
+      .ask button,
+      .agent-input button
+    ) {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 16px inputs stop iOS Safari from zooming on focus */
+  :is(.app form input, .ask input, .agent-input input) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
